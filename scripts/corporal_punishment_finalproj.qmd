@@ -59,6 +59,8 @@ glimpse(cp_clean)
 
 We rename the variables to make their meanings clearer and improve the readability of our analysis.
 
+<!-- *Michelle: I love how clean your document is and your choice to describe each step before each code chunk. It makes reading your work extremely easy; I think this as I read every line. Our group is a little further behind (data access issues!) and we will certainly be taking inspiration from how you have structured your document.* -->
+
 ```{r}
 cp_clean <- cp_clean |>
   rename(
@@ -73,6 +75,8 @@ glimpse(cp_clean)
 
 The percentage variables in our dataset are stored as characters because they contain percentage symbols. To make these variables suitable for statistical analysis, we use `mutate()` together with `parse_number()`, a function from the readr package that extracts numerical values from character strings. This allows us to convert the percentages into numeric values while retaining their original numerical meaning.
 
+<!-- *Michelle: Great explanation and reminder about parse_number().* -->
+
 ```{r}
 cp_clean <- cp_clean |>
   mutate(
@@ -85,11 +89,15 @@ glimpse(cp_clean)
 
 We check for missing values in the cleaned dataset to determine whether any observations require further attention before conducting our analysis.
 
+<!-- *Michelle: This code is so clean. We used is.na in our data prep as well, but I'm wondering if our group could learn from this succinct line!* -->
+
 ```{r}
 colSums(is.na(cp_clean))
 ```
 
 We use `filter()` to check for potential inconsistencies in the dataset. Since countries that permit corporal punishment both in schools and at home are a subset of countries that permit corporal punishment in schools, their counts and percentages should not exceed those reported for schools.
+
+<!-- *Michelle: Good contextual use of filter. So much of my (limited) understanding of code is procedural; seeing an example of using the filter() function to verify elements of the dataset was very helpful for me. I wouldn't have thought of using the function for this purpose independently.* -->
 
 ```{r}
 cp_clean |>
@@ -103,18 +111,21 @@ The results indicate that none of the observations violate the specified conditi
 
 We use `as_tibble()` to display and inspect the cleaned dataset before proceeding with data transformation. Unlike `table()`, which summarizes the frequencies of values or categories, `as_tibble()` preserves the original observations and variables. This allows us to review the regional counts and percentages without modifying or aggregating the data.
 
+<!-- *Michelle: Great explanation of rationale again! A write-up comment rather than anything code-related: At this point it would be helpful to have a brief description of what countries cp school and countries cp school home denote, as it was not clear to me on my first scan of your document.* -->
+
 ```{r}
 print(as_tibble(cp_clean), n = Inf, width = Inf)
 ```
 
 A preliminary inspection of the cleaned dataset reveals a potential inconsistency in the reported percentages for the Caribbean Islands. The counts and percentages may not correspond to the same regional denominator. This will require verification against the original data source before the final analysis. For now, we retain the original values to avoid making unverified changes to the dataset.
 
-
 ### Checking the Caribbean Islands Data
 
 During data inspection, we noticed that the Caribbean Islands had 11 countries (85%) permitting corporal punishment in schools and 10 countries (63%) permitting it in both schools and at home.
 
 Assuming both percentages use the same total of 13 countries, we calculated that 10 out of 13 is approximately 77%, not 63%. We therefore used `mutate()` and `if_else()` to make this provisional adjustment in a separate dataset while keeping the original data unchanged. The regional total still needs to be verified.
+
+<!-- *Michelle: Good intermediary decision. I can also see the payoff of parse_number() in this code chunk.* -->
 
 ```{r}
 cp_corrected <- cp_clean |>
@@ -135,6 +146,8 @@ cp_corrected |>
 
 We used `pivot_longer()` to reorganize our data from wide to long format. The original dataset has separate columns for corporal punishment in schools and in both schools and at home. Converting these columns into categories will make it easier to compare the two groups across regions and create visualizations.
 
+<!-- *Michelle: (On my first pass) Okay, now I have confirmation about the difference between those variables, this is very helpful.* -->
+
 We used the corrected practice dataset (`cp_corrected`) so that our analysis includes the updated Caribbean Islands percentage.
 
 ```{r}
@@ -151,6 +164,8 @@ glimpse(cp_long)
 ### Organizing Counts and Percentages Together
 
 Our first use of `pivot_longer()` reorganized the country counts into two categories, but the percentages remained in separate columns. We refined the transformation so that each category has its corresponding country count and percentage in the same row. This makes the dataset easier to compare and analyze.
+
+<!-- *Michelle: Thank you for renaming the variables! This is a great readability upgrade.* -->
 
 ```{r}
 cp_long_final <- cp_corrected |>
@@ -173,11 +188,11 @@ cp_long_final <- cp_corrected |>
 glimpse(cp_long_final)
 ```
 
-
 ### Grouping and Summarizing the Data
 
-We used `group_by()` to organize the data into two categories: corporal punishment permitted in schools and permitted in both schools and at home.
-We then used `summarize()` to calculate the total number of countries in each category and the number of regions reporting at least one country. This helps us compare the two categories across the regions in our dataset.
+We used `group_by()` to organize the data into two categories: corporal punishment permitted in schools and permitted in both schools and at home. We then used `summarize()` to calculate the total number of countries in each category and the number of regions reporting at least one country. This helps us compare the two categories across the regions in our dataset.
+
+<!-- *Michelle: Excellent. All of these coding choices make sense and read as intuitive/obvious to me (which I'm sure it wasn't for you all, this work reads as the result of lots of careful deliberation, so great job making principled decisions!).* -->
 
 ```{r}
 cp_summary <- cp_long_final |>
@@ -201,6 +216,8 @@ The difference of one country comes from the Caribbean Islands. These results he
 
 We used `pivot_wider()` to reorganize our summary results into a side-by-side comparison. Instead of having separate rows for schools and schools-and-home, we placed the country totals in separate columns. This makes it easier to compare the two categories and present our findings.
 
+<!-- *Michelle: Good use of pivot_wider() here. Our group wasn't quite sure when to use it in our draft script. We piped it into kable, but I'm now wondering if that was necessary.* -->
+
 ```{r}
 cp_wide <- cp_summary |>
   select(category, total_countries) |>
@@ -216,10 +233,13 @@ cp_wide
 
 The results remain unchanged after using `pivot_wider()`. The function simply reorganized the summary from two rows into one row with separate columns for each category. This allows us to compare the results side by side without performing additional calculations.
 
+<!-- *Michelle: Again, these descriptions of rationale are incredibly helpful. I, as someone extremely new to coding, find everything straightforward to read and understand.* -->
 
 ### Visualization 1: Comparing Country Counts Across Regions
 
 We created a grouped bar chart to compare the number of countries permitting corporal punishment in schools and in both schools and at home across the 11 regions. This helps us identify regional differences and see where the two categories have similar or different counts.
+
+<!-- *Michelle: Beautiful and accessible visual.* -->
 
 ```{r}
 ggplot(cp_long_final,
@@ -251,3 +271,10 @@ Europe and Central Asia have no visible bars because our dataset records zero co
 
 These results represent country counts rather than regional percentages. Therefore, differences in the total number of countries across regions should be considered when interpreting the findings.
 
+<!-- *Michelle: Last comment from me! I have no constructive feedback to offer on your code. As I've discussed before, every choice reads as principled and clear. I also appreciate how simple and elegant your code is. I don't have to spend mental effort to read and understand it. This means a lot from someone that has struggled a lot in this course, especially with the concepts in the last few homework assignments.* -->
+
+<!-- *One thing I am thinking about as you get closer to the second visual is how else you might want to visualize your findings. You opted to have a very narrow analytic focus (which I think is smart; our group got a little excited and now need to cut down), but I'm wondering if the presence of an additional research question would create a cohesive class project? How are you hoping to create a second visualization that is analytically distinct from the first/adds new information to address your research question?* -->
+
+<!-- *It is also plausible that this already exists and simply isn't in the .qmd yet. If so, then please disregard that comment.* -->
+
+<!-- *Seriously well-done, I fear that I may get points off because I have no constructive feedback related to your code!* -->

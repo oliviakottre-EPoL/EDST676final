@@ -31,8 +31,10 @@ list.files(here("data"))
 ```
 
 ```{r}
-cp_raw <- rio::import(here("data", "Global CP Data(Sheet1).csv"))
+cp_raw <- import(here("data", "Global CP Data(Sheet1).csv"))
 ```
+
+<!-- the above line of code might not need "rio::" since it is already loaded in the library section. -->
 
 ```{r}
 glimpse(cp_raw)
@@ -43,10 +45,11 @@ glimpse(cp_raw)
 We begin by standardizing the variable names to make them consistent and easier to use in R.
 
 ```{r}
-cp_clean <- janitor::clean_names(cp_raw)
+cp_clean <- clean_names(cp_raw)
 
 names(cp_clean)
 ```
+<!-- similarly as the previous one, the above line of code might not need "janitor::" since it is already loaded in the library section. -->
 
 We use `select()` to retain the five variables relevant to our analysis and remove the three empty columns.
 
@@ -58,6 +61,7 @@ glimpse(cp_clean)
 ```
 
 We rename the variables to make their meanings clearer and improve the readability of our analysis.
+<!-- love it - this is smart and it really makes the code more readable! -->
 
 ```{r}
 cp_clean <- cp_clean |>
@@ -72,6 +76,8 @@ glimpse(cp_clean)
 ```
 
 The percentage variables in our dataset are stored as characters because they contain percentage symbols. To make these variables suitable for statistical analysis, we use `mutate()` together with `parse_number()`, a function from the readr package that extracts numerical values from character strings. This allows us to convert the percentages into numeric values while retaining their original numerical meaning.
+
+<!-- the use of parse_number() seems really efficient! we might consider use it in our cleaning too -->
 
 ```{r}
 cp_clean <- cp_clean |>
@@ -91,6 +97,8 @@ colSums(is.na(cp_clean))
 
 We use `filter()` to check for potential inconsistencies in the dataset. Since countries that permit corporal punishment both in schools and at home are a subset of countries that permit corporal punishment in schools, their counts and percentages should not exceed those reported for schools.
 
+<!-- this step would be more reasonable if there are plausible reasons demonstrating why there might be inconsistencies in the data. -->
+
 ```{r}
 cp_clean |>
   filter(
@@ -103,12 +111,13 @@ The results indicate that none of the observations violate the specified conditi
 
 We use `as_tibble()` to display and inspect the cleaned dataset before proceeding with data transformation. Unlike `table()`, which summarizes the frequencies of values or categories, `as_tibble()` preserves the original observations and variables. This allows us to review the regional counts and percentages without modifying or aggregating the data.
 
+<!-- This is cool - really clear distinction between table() and as_tiblle() and I learned this way of checking the data!!  -->
+
 ```{r}
 print(as_tibble(cp_clean), n = Inf, width = Inf)
 ```
 
 A preliminary inspection of the cleaned dataset reveals a potential inconsistency in the reported percentages for the Caribbean Islands. The counts and percentages may not correspond to the same regional denominator. This will require verification against the original data source before the final analysis. For now, we retain the original values to avoid making unverified changes to the dataset.
-
 
 ### Checking the Caribbean Islands Data
 
@@ -148,6 +157,9 @@ cp_long <- cp_corrected |>
 glimpse(cp_long)
 ```
 
+<!-- The pivot_longer() function is a great way to restructure data for easier analysis and visualization. Yet here the cp_long seems still a bit wide with the percentages still kept in separate columns for each region. -->
+
+
 ### Organizing Counts and Percentages Together
 
 Our first use of `pivot_longer()` reorganized the country counts into two categories, but the percentages remained in separate columns. We refined the transformation so that each category has its corresponding country count and percentage in the same row. This makes the dataset easier to compare and analyze.
@@ -173,11 +185,11 @@ cp_long_final <- cp_corrected |>
 glimpse(cp_long_final)
 ```
 
+<!-- nice advanced argument in pivot_longer() to create a more flexible and powerful data transformation. beautiful output!  -->
 
 ### Grouping and Summarizing the Data
 
-We used `group_by()` to organize the data into two categories: corporal punishment permitted in schools and permitted in both schools and at home.
-We then used `summarize()` to calculate the total number of countries in each category and the number of regions reporting at least one country. This helps us compare the two categories across the regions in our dataset.
+We used `group_by()` to organize the data into two categories: corporal punishment permitted in schools and permitted in both schools and at home. We then used `summarize()` to calculate the total number of countries in each category and the number of regions reporting at least one country. This helps us compare the two categories across the regions in our dataset.
 
 ```{r}
 cp_summary <- cp_long_final |>
@@ -190,6 +202,8 @@ cp_summary <- cp_long_final |>
 
 cp_summary
 ```
+
+<!-- beautiful output!  -->
 
 ### Interpretation of the Summary Results
 
@@ -216,14 +230,13 @@ cp_wide
 
 The results remain unchanged after using `pivot_wider()`. The function simply reorganized the summary from two rows into one row with separate columns for each category. This allows us to compare the results side by side without performing additional calculations.
 
-
 ### Visualization 1: Comparing Country Counts Across Regions
 
 We created a grouped bar chart to compare the number of countries permitting corporal punishment in schools and in both schools and at home across the 11 regions. This helps us identify regional differences and see where the two categories have similar or different counts.
 
 ```{r}
 ggplot(cp_long_final,
-       aes(x = region, y = country_count, fill = category)) +
+       aes(x = fct_reorder(region, country_count), y = country_count, fill = category)) +
   geom_col(position = "dodge") +
   labs(
     title = "Corporal Punishment Legality Across Regions",
@@ -241,7 +254,35 @@ ggplot(cp_long_final,
   theme(
     axis.text.x = element_text(angle = 45, hjust = 1)
   )
+
+
+
+
+ggplot(cp_long_final,
+       aes(x = region, y = percentage, fill = category)) +
+  geom_col(position = "dodge") +
+  labs(
+    title = "Corporal Punishment Legality Across Regions",
+    x = "Region",
+    y = "Proportion of Countries",
+    fill = "Legal Permission"
+  ) +
+  scale_fill_discrete(
+    labels = c(
+      school = "Schools",
+      school_home = "Schools and Home"
+    )
+  ) +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 45, hjust = 1)
+  )
+
 ```
+
+<!-- Nice plot!! I make some changes so that the plot order the regions according to the number of countries in the region with legalized corporal punishment. -->
+
+<!-- I also added some codes for plotting the percentage figures. Looking at your visualization, I was wondering if percentage figures might also be interesting to look at if we want to get a sense of regional performance. As the total number of countries is different for each region (happy to see that you also mentioned this in your analysis!), we might by looking at the proportion rather than absolute number to get that sense. -->
 
 ### Interpretation of Visualization 1
 
@@ -250,4 +291,8 @@ The grouped bar chart shows differences in the number of countries permitting co
 Europe and Central Asia have no visible bars because our dataset records zero countries permitting corporal punishment in either category. This does not necessarily mean corporal punishment never occurs in these regions, but rather that no countries are recorded as legally permitting it under the categories examined.
 
 These results represent country counts rather than regional percentages. Therefore, differences in the total number of countries across regions should be considered when interpreting the findings.
+
+
+<!-- Really well-organized and well-written work! Congrats!! I learned a lot. -->
+
 

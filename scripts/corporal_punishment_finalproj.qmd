@@ -67,6 +67,8 @@ cp_clean <- cp_clean |>
     pct_cp_school = percent_cps,
     pct_cp_school_home = percent_cps_h
   )
+#I really like the descriptive variable names here!
+#They make the subsequent analysis much easier to follow
 
 glimpse(cp_clean)
 ```
@@ -79,7 +81,8 @@ cp_clean <- cp_clean |>
     pct_cp_school = parse_number(as.character(pct_cp_school)),
     pct_cp_school_home = parse_number(as.character(pct_cp_school_home))
   )
-
+#Great use of parse_number() to handle percentages!
+#This is a much cleaner approach than manually removing the percentage symbols
 glimpse(cp_clean)
 ```
 
@@ -97,6 +100,8 @@ cp_clean |>
     countries_cp_school_home > countries_cp_school |
     pct_cp_school_home > pct_cp_school
   )
+#I really like this additional data validation step!
+#Checking the logical relationship goes beyond simply checking for missing values
 ```
 
 The results indicate that none of the observations violate the specified conditions. Across all regions, the counts and percentages of countries permitting corporal punishment both in schools and at home do not exceed those of countries permitting corporal punishment in schools.
@@ -108,7 +113,6 @@ print(as_tibble(cp_clean), n = Inf, width = Inf)
 ```
 
 A preliminary inspection of the cleaned dataset reveals a potential inconsistency in the reported percentages for the Caribbean Islands. The counts and percentages may not correspond to the same regional denominator. This will require verification against the original data source before the final analysis. For now, we retain the original values to avoid making unverified changes to the dataset.
-
 
 ### Checking the Caribbean Islands Data
 
@@ -125,7 +129,8 @@ cp_corrected <- cp_clean |>
       pct_cp_school_home
     )
   )
-
+#I appreciate that you preserved the original dataset.
+#Since the regional denominator has not yet been verified, I wonder if it would be better to use the original values for the primary analysis and present the corrected value as a sensitivity check?
 cp_corrected |>
   filter(region == "Caribean Islands") |>
   select(region, pct_cp_school, pct_cp_school_home)
@@ -169,15 +174,13 @@ cp_long_final <- cp_corrected |>
     country_count = count,
     percentage = pct
   )
-
+#This is a really nice use of .value and names_pattern within pivot_longer()!
 glimpse(cp_long_final)
 ```
 
-
 ### Grouping and Summarizing the Data
 
-We used `group_by()` to organize the data into two categories: corporal punishment permitted in schools and permitted in both schools and at home.
-We then used `summarize()` to calculate the total number of countries in each category and the number of regions reporting at least one country. This helps us compare the two categories across the regions in our dataset.
+We used `group_by()` to organize the data into two categories: corporal punishment permitted in schools and permitted in both schools and at home. We then used `summarize()` to calculate the total number of countries in each category and the number of regions reporting at least one country. This helps us compare the two categories across the regions in our dataset.
 
 ```{r}
 cp_summary <- cp_long_final |>
@@ -216,14 +219,14 @@ cp_wide
 
 The results remain unchanged after using `pivot_wider()`. The function simply reorganized the summary from two rows into one row with separate columns for each category. This allows us to compare the results side by side without performing additional calculations.
 
-
 ### Visualization 1: Comparing Country Counts Across Regions
 
 We created a grouped bar chart to compare the number of countries permitting corporal punishment in schools and in both schools and at home across the 11 regions. This helps us identify regional differences and see where the two categories have similar or different counts.
 
 ```{r}
+#I reordered the regions by country count and used a horizontal bar chart to improve readability and make regional comparisons easier.
 ggplot(cp_long_final,
-       aes(x = region, y = country_count, fill = category)) +
+       aes(x = reorder(region, country_count), y=country_count, fill=category)) +
   geom_col(position = "dodge") +
   labs(
     title = "Corporal Punishment Legality Across Regions",
@@ -237,10 +240,8 @@ ggplot(cp_long_final,
       school_home = "Schools and Home"
     )
   ) +
-  theme_minimal() +
-  theme(
-    axis.text.x = element_text(angle = 45, hjust = 1)
-  )
+  coord_flip()+
+  theme_minimal()
 ```
 
 ### Interpretation of Visualization 1
@@ -250,4 +251,3 @@ The grouped bar chart shows differences in the number of countries permitting co
 Europe and Central Asia have no visible bars because our dataset records zero countries permitting corporal punishment in either category. This does not necessarily mean corporal punishment never occurs in these regions, but rather that no countries are recorded as legally permitting it under the categories examined.
 
 These results represent country counts rather than regional percentages. Therefore, differences in the total number of countries across regions should be considered when interpreting the findings.
-

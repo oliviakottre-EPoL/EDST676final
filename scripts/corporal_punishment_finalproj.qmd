@@ -109,7 +109,6 @@ print(as_tibble(cp_clean), n = Inf, width = Inf)
 
 A preliminary inspection of the cleaned dataset reveals a potential inconsistency in the reported percentages for the Caribbean Islands. The counts and percentages may not correspond to the same regional denominator. This will require verification against the original data source before the final analysis. For now, we retain the original values to avoid making unverified changes to the dataset.
 
-
 ### Checking the Caribbean Islands Data
 
 During data inspection, we noticed that the Caribbean Islands had 11 countries (85%) permitting corporal punishment in schools and 10 countries (63%) permitting it in both schools and at home.
@@ -173,11 +172,9 @@ cp_long_final <- cp_corrected |>
 glimpse(cp_long_final)
 ```
 
-
 ### Grouping and Summarizing the Data
 
-We used `group_by()` to organize the data into two categories: corporal punishment permitted in schools and permitted in both schools and at home.
-We then used `summarize()` to calculate the total number of countries in each category and the number of regions reporting at least one country. This helps us compare the two categories across the regions in our dataset.
+We used `group_by()` to organize the data into two categories: corporal punishment permitted in schools and permitted in both schools and at home. We then used `summarize()` to calculate the total number of countries in each category and the number of regions reporting at least one country. This helps us compare the two categories across the regions in our dataset.
 
 ```{r}
 cp_summary <- cp_long_final |>
@@ -216,7 +213,6 @@ cp_wide
 
 The results remain unchanged after using `pivot_wider()`. The function simply reorganized the summary from two rows into one row with separate columns for each category. This allows us to compare the results side by side without performing additional calculations.
 
-
 ### Visualization 1: Comparing Country Counts Across Regions
 
 We created a grouped bar chart to compare the number of countries permitting corporal punishment in schools and in both schools and at home across the 11 regions. This helps us identify regional differences and see where the two categories have similar or different counts.
@@ -250,4 +246,3 @@ The grouped bar chart shows differences in the number of countries permitting co
 Europe and Central Asia have no visible bars because our dataset records zero countries permitting corporal punishment in either category. This does not necessarily mean corporal punishment never occurs in these regions, but rather that no countries are recorded as legally permitting it under the categories examined.
 
 These results represent country counts rather than regional percentages. Therefore, differences in the total number of countries across regions should be considered when interpreting the findings.
-

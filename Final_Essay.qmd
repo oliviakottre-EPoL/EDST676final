@@ -30,7 +30,7 @@ library(ggplot2)
   Although the risks of not having a ban are evident, sometimes a ban may not be enough to impact societal attitudes or cultural norms towards discipline. In Togo, West Africa, severe punishment incidents decreased; however, punishment to a lesser degree was still prevalent as the belief of corporal punishment in the name of discipline still endures (Alampay et al., 2022). Heekes and colleagues (2022) echoed this sentiment by noting that corporal punishment in schools remains widespread and bans in and of themselves cannot stop the practice, suggesting that school corporal punishment is unlikely to be successfully addressed without first taking into account the wider context in which the practice occurs. Traditional, authoritarian, paternalistic, and certain religious attitudes toward discipline held by parents, schools, and communities alike appear to be risk factors and contribute to the enduring prevalence of the practice (Cheruvalath & Tripathi, 2015). For example, the continued prevalence of corporal punishment in African countries, including regions where it is legally banned, may reflect teachers’ perceptions of physical punishment as an accepted and normalized form of child discipline (Heekes et al. 2022). 
   Legal gaps persist even in wealthy countries, including the United States. In the U.S., 19 states permit corporal punishment in public schools. Within the 32 states that ban it, 10 of them still allow force in an attempt to maintain order (Samarah et al., 2026). Therefore, the purpose of this paper examines the legal status of corporal punishment across 11 world regions in both home and school environments as well as the states which allow it in schools within the United States. We seek to investigate the following research questions based on the provided data.
 
-  RQ1: Which world regions have the most concentrated level of corporal punishment?  
+  RQ1: Which world regions have the most concentrated level of corporal punishment permissibility?  
   RQ2: How Many Countries Allow for Corporal Punishment Both in the Home and at School?
   RQ3: How does the percentage of countries that legally prohibit corporal punishment in schools differ across geographical regions? 
   RQ4: Which U.S. states report corporal punishment in schools?
@@ -134,7 +134,54 @@ The U.S. data tidying revealed 19 states reporting instances of corporal punishm
 
 ## *Discussion*
 
-  Bans on corporal punishment in home and school settings have increased in recent years, yet their prevalence is still noteworthy in several regions around the world. 
+  Bans on corporal punishment in home and school settings have increased in recent years, yet their prevalence is still noteworthy in several regions and countries around the world. The purpose of this study was to examine the legal status of corporal punishment across 11 geographical world regions, with particular attention to its legality in school and home settings, as well as the states within the United States that permit corporal punishment in schools. Findings revealed considerable regional variation in the legal status of corporal punishment. Although several regions have legal bans in both home and school environments, corporal punishment remains legally permissible in many more countries, particularly in Africa, the Caribbean Islands,and the Middle East. These findings point to the ongoing need to assess how legal protections differ across geographical contexts and settingts.
+
+### RQ1: Which world regions have the most concentrated level of corporal punishment?
+
+  Findings revealed considerable differences in the number of countries permitting corporal punishment across the 11 geographical regions. Africa had the highest number of countries permitting corporal punishment in schools (n = 21), followed by the Caribbean Islands (n = 11) and then the Middle East (n = 9). However, when examining regional percentages, the Caribbean Islands had the highest proportion of countries permitting corporal punishment in schools (85%), followed by South Asia (71%) and the Middle East (56%). Africa, despite having the highest overall country count, had a comparatively lower percentage of 38%.
+
+  These findings ulimately reveal the importance of examining both country counts and regional percentages when considering the legal status of corporal punishment. Although Africa had the greatest number of countries permitting corporal punishment, the Caribbean Islands had the highest concentration relative to the number of countries represented in the region. This distinction is important because regions vary in the total number of countries included in the analysis. Examining just frequency counts alone may provide a warped understanding of the extent to which corporal punishment remains legally permissible.
+
+  The regional differences are consistent with previous literature documenting the continued legality of corporal punishment across numerous countries worldwide (Gershoff, 2017; Alampay et al., 2022). These findings also demonstrate that the legal status of corporal punishment is not distributed uniformly across geographical regions. The relatively high percentages observed in the Caribbean Islands and South Asia suggest that legal protections are limited and have little societal momentum in banning the practice any time soon. These findings point to the importance of examining regional differences when developing policies intended to protect children from physical punishment.
+
+### RQ2: How many countries allow for corporal punishment both in the home and at school?
+
+  The analysis identified 56 countries permitting corporal punishment in schools and 55 countries permitting corporal punishment in both school and home environments. Both categories were represented in 9 of the 11 geographical regions. The difference between these categories was attributable to the Caribbean Islands, where 11 countries permitted corporal punishment in schools compared to 10 countries permitting it in both settings.
+
+  These findings suggest that the legal permissibility of corporal punishment across home and school environments is relatively similar within the regions examined. Although the difference between the two categories was small, the findings highlight the importance of examining legislation across multiple settings rather than treating corporal punishment as an issue limited to schools or homes.
+
+  As discussed by Alampay and colleagues (2022), comprehensive legal prohibitions are important for protecting children from corporal punishment across both environments. Children engage with many environments that influence their safety, thjerefore legal protections limited to one setting may leave children vulnerable to physical punishment in the other.
+
+### RQ3: How does the percentage of countries that legally prohibit corporal punishment in schools differ across geographical regions?
+
+  The analysis showed considerable regional variation in the percentage of countries legally prohibiting corporal punishment in schools. Europe and Central Asia had the highest calculated prohibition percentages, with 100% of countries in both regions prohibiting corporal punishment in schools. South America and East Asia followed, with 83% of countries prohibiting the practice all together. On the other end of the spectrum, the Caribbean Islands had the lowest prohibition percentage (15%), followed by South Asia (29%) and the Middle East (44%).
+
+  These findings echo previous research examining the relationship between legislation and societal and cultural attitudes toward discipline. Although legal prohibitions are a crucial step toward protecting children, previous literature suggests that legislation alone may not eliminate corporal punishment. For example, Heekes and colleagues (2022) emphasized that school corporal punishment must be understood within the broader social and cultural contexts in which the practice occurs. Similar findings from Alampay and colleagues (2022) discussed how corporal punishment may continue in settings where cultural beliefs continue to normalize physical punishment as an acceptable disciplinary practice, even following legal restrictions (as is the case with Togo).
+
+  Cheruvalath and Tripathi (2015) also identified traditional, authoritarian, and paternalistic attitudes toward discipline as factors that may contribute to the continued use of corporal punishment. These perspectives suggest that legal reform must be accompanied by larger efforts to address the attitudes that perpetuate disciplinary practices.
+
+  The higher prohibition percentages observed in Europe and Central Asia should be seen solely as indicators of legal protections rather than evidence that corporal punishment has been eliminated, as evidence shows the practice may persist despite instituting bans. Similarly, the lower prohibition percentages in the Caribbean Islands, South Asia, and the Middle East identify regions where legal protections remain comparatively limited. These findings reinforce the importance of considering both legislative and cultural environments that influence how children are disciplined.
+
+## Implications for Policy and Practice
+
+  The findings have several implications for policymakers, educators, and child advocacy organizations. First, the continued legal permissibility of corporal punishment across multiple geographical regions highlights the need for comprehensive legislation that protects children in both home and school settings. Legal protections limited to one environment may leave children vulnerable to physical punishment in another. Therefore, efforts to reduce corporal punishment should consider the multiple settings in which children live, learn, and develop.
+
+Second, legislative changes should be accompanied by educational initiatives that address the beliefs and attitudes underlying corporal punishment. As previous research has suggested, physical punishment may remain socially accepted in communities where it is viewed as a traditional or appropriate form of discipline (Cheruvalath & Tripathi, 2015; Heekes et al., 2022). Providing parents, educators, and school personnel with alternative approaches to behavior management and discipline may help support broader changes in attitudes and practices.
+
+Finally, the regional differences identified in this study suggest that policies and interventions should be responsive to geographical and cultural contexts. A uniform approach may not adequately address the different legislative and social conditions across regions. Instead, efforts to strengthen child protections should consider existing legislation, cultural attitudes, and the resources available to support implementation.
+
+## Limitations and Future Research
+
+  Several limitations should be considered when interpreting these findings. First, this study relied on secondary data documenting the legal status of corporal punishment permissibility rather than direct measures of its occurrence or frequency. Therefore, the findings cannot establish how frequently corporal punishment is practiced or whether children in countries with legal prohibitions are less likely to experience it. Legislation does not necessarily indicate that the practice has been eliminated or that laws are consistently enforced.
+
+  Second, the analysis combined countries into 11 geographical regions. Although this approach allowed for broad regional comparisons, it may obscure differences between individual countries within the same region. Additionally, regional country counts and percentages should be interpreted in relation to the number of countries represented within each geographical region.
+
+
+  Future research should build on these findings by examining whether countries with comprehensive legal prohibitions demonstrate lower reported rates of corporal punishment compared to countries where the practice remains legally permissible. 
+
+## Conclusion
+
+  This study demonstrates that the legal status of corporal punishment varies considerably across geographical regions and that legal protections are not uniformly established across home and school settings. Although several regions demonstrate substantial progress toward prohibiting corporal punishment, the practice remains legally permissible in numerous countries. Importantly, legal prohibition should not be equated with the elimination of corporal punishment. Continued efforts to strengthen legislation, address cultural attitudes, and support alternative disciplinary practices are necessary to advance protections for children across home and school environments.
 
 ## References
 

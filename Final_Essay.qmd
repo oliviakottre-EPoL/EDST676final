@@ -1,0 +1,140 @@
+---
+title: "Final_Essay"
+author: "Emmanuel Ayisi, Olivia Kottre, Andre Leon"
+format: html
+---
+
+```{r, echo =FALSE, message=FALSE}
+
+#loading necessary functions for forming visuals
+library(tidyverse)
+library(rio)
+library(janitor)
+library(here)
+library(ggplot2)
+
+```
+
+# Corporal Punishment in Schools and Home: Global Perspectives
+
+## *Abstract*
+  
+(start here)
+
+
+## *Introduction*
+
+(start here)
+
+## *Methods*
+
+#### Data Source and Description
+This study used secondary data obtained from the Global Initiative to End All Corporal Punishment of Children (2026). The dataset contained information on the legal status of corporal punishment across 11 geographical regions. The original data included five relevant variables: geographical region, number of countries permitting corporal punishment in schools, number of countries permitting corporal punishment in both schools and at home, and the corresponding percentages for both categories.
+The data were aggregated at the regional level rather than the individual country level. Our analysis focused on the legal status of corporal punishment rather than how frequently it occurs in practice.
+
+#### Data Preparation
+We used R and RStudio to clean, organize, and analyze the data. The main packages used were tidyverse, rio, janitor, and here.
+After importing the CSV file, we inspected the dataset, standardized the variable names, removed unnecessary columns, and renamed the remaining variables for clarity. The percentage variables were originally stored as character values because they contained percentage symbols. We used parse_number() to convert them into numeric values for analysis.
+We also checked the dataset for missing values and inconsistencies. During this process, we identified an incorrect percentage for the Caribbean Islands. After verifying the regional total of 13 countries, we corrected the percentage of countries permitting corporal punishment in both schools and at home from 63% to 77%. This correction was made in a separate dataset to preserve the original data.
+We then transformed the dataset from wide to long format using pivot_longer(). This allowed us to organize the country counts and percentages into two categories: corporal punishment permitted in schools and corporal punishment permitted in both schools and at home.
+
+#### Data Analysis and Visualization
+We used descriptive statistics to examine regional differences in the legal status of corporal punishment. We calculated the total number of countries in each category and compared the regional counts and percentages. We also calculated the percentage of countries prohibiting corporal punishment in schools by subtracting the reported permission percentage from 100%.
+Three visualizations were created using the ggplot2 package. First, a grouped bar chart was used to compare country counts across regions. Second, a heatmap was created to compare regional percentages across the two categories. Percentages allowed for a more meaningful comparison because the regions contained different numbers of countries. Finally, a stacked bar chart was used to compare the percentages of countries permitting and prohibiting corporal punishment in schools across the 11 regions.
+
+#### Importing Secondary Data
+To add secondary comparisons of data regarding cp instances within the United States to the rest of the globe, we imported tidy data synthesized by Olivia Kottre. This data comes from the Office for Civil Right's 2026 publishing of their Civil Rights Data Collection for the 2023-2024 school year. Olivia processed her data in a separate RProj. To use this data the Corporal Punishment.csv was imported from the separate project. From there a qmd file was generated where the code for tidying the data was pasted. This code took the original 97,094 observed schools and simplified it to only the schools which reported any use corporal punishment. From there, data was cleaned to remove all NA values and columns. The remaining tibble was then formatted into a series of bar charts using the ggplot() function which showcased prevalence of corporal punishment issues, with the data divided by student disability status and separated by state.
+
+## *Results*
+
+#### Secondary Data Results
+```{r, echo=FALSE, message=FALSE}
+
+corporal_punishment <- read_csv(here("data", "Corporal Punishment.csv"))
+
+
+clean_corP <- corporal_punishment %>%
+  mutate(across(c(10:68), ~ifelse(. < 0, NA, .)))
+
+Corp_yes <- clean_corP %>%
+  filter(SCH_CORP_IND == "Yes")
+
+corporalp_clean <- Corp_yes %>%
+  select(where(~ !all(is.na(.))))
+state_summary <- corporalp_clean %>%
+  select(
+    LEA_STATE,
+    starts_with("SCH_DISCWODIS_CORP_") & matches("_(M|F)$"),
+    starts_with("SCH_DISCWDIS_CORP_IDEA_") & matches("_(M|F)$")
+  ) %>%
+  pivot_longer(
+    cols = -LEA_STATE,
+    names_to = "col_name",
+    values_to = "incidents"
+  ) %>%
+  mutate(
+    disability_status = ifelse(
+      str_starts(col_name, "SCH_DISCWDIS_CORP_IDEA_"),
+      "With Disability (IDEA)",
+      "Without Disability (WODIS)"
+    ),
+    gender = str_extract(col_name, "(M|F)$"),
+    race = str_match(col_name, "_(HI|AM|AS|HP|BL|WH|TR)_(M|F)$")[, 2]
+  ) %>%
+  group_by(LEA_STATE, disability_status, race, gender) %>%
+  summarise(
+    total_incidents = sum(incidents, na.rm = TRUE),
+    schools_with_data = sum(!is.na(incidents)),
+    .groups = "drop"
+  ) %>%
+  arrange(LEA_STATE, disability_status, race, gender)
+
+active_states <- state_summary %>%
+  group_by(LEA_STATE) %>%
+  summarise(state_total = sum(total_incidents), .groups = "drop") %>%
+  filter(state_total > 0) %>%
+  arrange(desc(state_total)) %>%
+  pull(LEA_STATE)
+  
+active_states
+
+state_active <- state_summary %>%
+  filter(LEA_STATE %in% active_states) %>%
+  mutate(LEA_STATE = factor(LEA_STATE, levels = active_states))
+
+state_visual <- state_active %>%
+  ggplot(aes(x = race, y = total_incidents, fill = disability_status)) +
+  geom_col() +
+  facet_wrap(~ LEA_STATE, scales = "free_y", ncol = 4) +
+  labs(
+    title = "Corporal Punishment Incidents by State, Race, and Disability Status",
+    x = NULL,
+    y = "Total Incidents",
+    fill = "Disability Status"
+  ) +
+  theme_minimal(base_size = 10) +
+  theme(
+    axis.text.x = element_text(angle = 45, hjust = 1, size = 7),
+    legend.position = "top",
+    strip.text = element_text(face = "bold")
+  )
+state_visual
+```
+The U.S. data tidying revealed 19 states reporting instances of corporal punishment in their schools systems. Total reported instances equaled ~20,627 for the 2023-2024 school year. Observing the visual we find that Texas reported the most instances of corporal punishment with n = > 3,000. Indiana reported the least amount of instances of corporal punishment with n = 1. Students without disabilities make up majority of instances of corporal punishment in 16 of the 19 states reporting. Additionally, 8 of the 19 states reported under 100 instances of corporal punishmen in their schools.
+
+## *Discussion*
+
+(start here)
+
+## References
+
+
+
+
+
+
+
+
+
+
+

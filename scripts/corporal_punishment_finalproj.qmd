@@ -248,10 +248,9 @@ The grouped bar chart shows differences in the number of countries permitting co
 
 Europe and Central Asia have no visible bars because our dataset records zero countries permitting corporal punishment in either category. This does not necessarily mean corporal punishment never occurs in these regions, but rather that no countries are recorded as legally permitting it under the categories examined.
 
-These results represent country counts rather than regional percentages. Therefore, differences in the total number of countries across regions should be considered when interpreting the findings.
+These results represent country counts rather than regional percentages. Therefore, differences in the total number of countries across regions should be considered when interpreting the findings. \<\<\<\<\<\<\< Updated upstream
 
 We used fct_reorder() to arrange the regions in descending order based on the highest country count within each region, making regional comparisons easier.
-
 
 ### Visualization 2: Comparing Percentages Across Regions
 
@@ -291,6 +290,7 @@ ggplot(cp_long_final,
     legend.position = "right"
   )
 ```
+
 The heatmap shows that the Caribbean Islands has the highest percentage of countries permitting corporal punishment in schools (85%) and in both schools and at home (77%). South Asia follows with 71%, and the Middle East with 56% in both categories.
 
 Although Africa had the highest number of countries permitting corporal punishment in the first visualization, it ranks fourth when regional percentages are considered, with 38% in both categories. This demonstrates the importance of considering differences in the total number of countries across regions.
@@ -298,8 +298,6 @@ Although Africa had the highest number of countries permitting corporal punishme
 Europe and Central Asia have the lowest percentages (0%) in both categories. The Caribbean Islands remains the only region where the percentages differ between the two categories.
 
 These findings reflect the legal status of corporal punishment rather than how frequently it is practiced.
-
-
 
 ### Visualization 3: Comparing School Corporal Punishment Prohibition Across Regions
 
@@ -353,9 +351,11 @@ ggplot(cp_prohibition,
     legend.position = "bottom"
   )
 ```
+
 The stacked bar chart shows differences in the legal status of corporal punishment in schools across the 11 regions. Europe and Central Asia have the highest calculated prohibition percentages (100%), followed by South America and East Asia (83%).
 
 The Caribbean Islands has the lowest prohibition percentage (15%), followed by South Asia (29%) and the Middle East (44%). These are also the three regions where more than half of the countries permit corporal punishment in schools.
 
 Overall, eight of the 11 regions have calculated prohibition percentages above 50%. These findings highlight regional differences in the legal status of corporal punishment in schools rather than its actual practice.
 
+======= \>\>\>\>\>\>\> Stashed changes

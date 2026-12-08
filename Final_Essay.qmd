@@ -60,6 +60,18 @@ To add secondary comparisons of data regarding cp instances within the United St
 
 ## *Results*
 
+### Global Data Results
+
+#### Regional Differences in Corporal Punishment
+Africa had the highest number of countries permitting corporal punishment in schools (21), followed by the Caribbean Islands (11) and the Middle East (9). However, when regional percentages were compared, the Caribbean Islands had the highest percentage (85%), followed by South Asia (71%) and the Middle East (56%). Africa had a lower regional percentage of 38% despite having the highest country count.
+
+#### Corporal Punishment in Schools and at Home
+Of the 56 countries permitting corporal punishment in schools, 55 (98.2%) also permitted it at home. The Caribbean Islands was the only region with different country counts across the two categories, with 11 countries permitting corporal punishment in schools and 10 permitting it in both settings.
+
+#### Regional Differences in Legal Prohibition
+Europe and Central Asia had the highest percentages of countries prohibiting corporal punishment in schools (100%), followed by South America and East Asia (83% each). The Caribbean Islands had the lowest prohibition percentage (15%), followed by South Asia (29%) and the Middle East (44%). Overall, eight of the 11 regions had prohibition percentages above 50%
+
+
 #### Secondary Data Results
 ```{r, echo=FALSE, message=FALSE}
 
